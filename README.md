@@ -1,3 +1,9 @@
+[![make.fun](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)](https://make.fun/)
+[![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/enl784819-commits/the-night-mail-spot-difference/rank.svg)](https://make.fun/)
+[![reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/enl784819-commits/the-night-mail-spot-difference/reward.svg)](https://make.fun/)
+
+Entered in [Make the best spot the difference game](https://make.fun/) on make.fun.
+
 # The Night Mail — Spot the Difference
 
 Five carriages of a midnight mail train — Dining, Library, Greenhouse,
