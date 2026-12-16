@@ -1,23 +1,49 @@
-[![make.fun](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)](https://make.fun/)
-[![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/enl784819-commits/the-night-mail-spot-difference/rank.svg)](https://make.fun/)
-[![reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/enl784819-commits/the-night-mail-spot-difference/reward.svg)](https://make.fun/)
+# Lantern Harbor — Spot the Difference
 
-Entered in [Make the best spot the difference game](https://make.fun/) on make.fun.
+[![make.fun bounty](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
+[![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/enl784819-commits/the-night-mail-spot-difference/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
+[![reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/enl784819-commits/the-night-mail-spot-difference/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
 
-# The Night Mail — Spot the Difference
+An entry for the [make.fun best spot-the-difference game bounty](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400).
 
-Five carriages of a midnight mail train — Dining, Library, Greenhouse,
-Observatory, and Toy & Luggage — each drawn twice with exactly 8 differences
-to find: 40 in all. One offline HTML file, no network requests, no external
-assets; every scene is original procedural canvas art.
+Five quiet harbors by night — a lighthouse, a fishing boat, lit windows
+ashore — and in each one, eight things are not as they were. Compare the
+harbor as it was with the harbor tonight and click every difference on
+either picture: a crescent moon, a dark lighthouse lamp, a struck flag, a
+sail of another colour, a missing buoy, a window gone dark, a gull that
+flew away, a crate taken from the quay.
 
-- Twin panels: click a difference on either picture; green rings with check
-  badges mark finds on both, dots and a big counter show how many remain
-- Station-map carriage picker, timer, score with combo bonus, 5 hearts
-  (wrong click: −1 heart, −25), carriage-clear bonus for hearts and hints left
-- 3 hints per carriage (dashed ring, −50), all-clear trophy at the dawn terminus
-- WebAudio chimes, keyboard 1–5 / H / R plus an arrow-key brass ring with
-  Enter to check, responsive stacking on phones
+## How to play
 
-Play: open `game/index.html` in any browser. No network needed.
-Screenshot deep links: `game/index.html?level=3&found=3`.
+- Open `game/index.html` in a desktop browser. No build, no network.
+- Click a difference on either picture. Found differences are ringed on
+  both sides.
+- Each find earns 200 points; a wrong click costs 50. Three hints per
+  harbor (−100 each) make a lantern flicker near something that changed.
+- Clear a harbor for a time bonus, then sail on to the next. Five
+  harbors, forty differences in all. Keys: `H` hint, `R` restart.
+
+## How it is built
+
+Everything is drawn with plain canvas shapes in one self-contained
+`game/index.html` — no images, no libraries, no audio files (the two soft
+beeps are WebAudio). Each harbor is a single scene function; the
+right-hand picture re-runs the same drawing with eight small switches
+flipped, and the click targets are derived from the same layout numbers,
+so a difference always sits exactly where it is drawn. Level layouts move
+the moon, lighthouse, boat and buoy around and repaint the sky, sea and
+rooftops, so the eight hiding places change every harbor.
+
+`main.ts` is the hand-in program: it copies `game/` and `screenshots/`
+to the output directory and writes `dossier.json` with the vendored
+make.fun library in `vendor/makefun-game.ts`.
+
+Run it locally:
+
+```
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+```
+
+## License
+
+MIT — see `LICENSE`.
